@@ -212,6 +212,16 @@ function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
+
   return (
     <>
       <motion.nav
@@ -223,17 +233,17 @@ function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          <div className="flex items-center justify-between h-14 sm:h-16 md:h-20">
             {/* Logo */}
             <a href="#hero" className="flex items-center gap-2 group">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-white" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
+                <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <div className="flex flex-col">
-                <span className="text-lg font-bold tracking-tight text-foreground leading-none font-[family-name:var(--font-playfair)]">
+                <span className="text-base sm:text-lg font-bold tracking-tight text-foreground leading-none font-[family-name:var(--font-playfair)]">
                   {COMPANY.name}
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   Real Estate
                 </span>
               </div>
@@ -264,7 +274,7 @@ function Navbar() {
             </div>
 
             {/* CTA + Mobile Toggle */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <a href="tel:+919426016334" className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
                 <Phone className="w-4 h-4" />
                 <span className="font-medium">{COMPANY.phone}</span>
@@ -296,15 +306,15 @@ function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-0 z-40 lg:hidden"
           >
-            <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25 }}
-              className="absolute right-0 top-0 bottom-0 w-72 bg-background shadow-2xl p-6 pt-20"
+              className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-72 bg-background shadow-2xl p-6 pt-20 overflow-y-auto"
             >
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((link, i) => (
                   <motion.a
                     key={link.href}
@@ -313,18 +323,18 @@ function Navbar() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
+                    className="px-4 py-3 rounded-lg text-foreground hover:bg-secondary transition-colors font-medium text-base"
                   >
                     {link.label}
                   </motion.a>
                 ))}
-                <div className="mt-4 pt-4 border-t border-border">
+                <div className="mt-4 pt-4 border-t border-border space-y-1">
                   <a
                     href="tel:+919426016334"
                     className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary transition-colors"
                   >
                     <Phone className="w-4 h-4 text-gold-dark" />
-                    <span className="font-medium">{COMPANY.phone}</span>
+                    <span className="font-medium text-sm">{COMPANY.phone}</span>
                   </a>
                   <a
                     href={`https://wa.me/${COMPANY.whatsapp}`}
@@ -333,7 +343,14 @@ function Navbar() {
                     className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary transition-colors"
                   >
                     <MessageSquare className="w-4 h-4 text-green-600" />
-                    <span className="font-medium">WhatsApp</span>
+                    <span className="font-medium text-sm">WhatsApp</span>
+                  </a>
+                  <a
+                    href="#contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="mx-4 mt-3 flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-charcoal to-charcoal-light text-cream rounded-full text-sm font-semibold"
+                  >
+                    Book Consultation
                   </a>
                 </div>
               </div>
@@ -401,23 +418,23 @@ function Hero() {
         ))}
       </div>
 
-      <motion.div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-40" style={{ opacity }}>
+      <motion.div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 md:py-40" style={{ opacity }}>
         <div className="max-w-3xl">
           {/* Badge */}
-          <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8">
+          <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass mb-6 sm:mb-8">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-sm font-medium text-cream/90">Serving Ahmedabad Since 2010</span>
+            <span className="text-xs sm:text-sm font-medium text-cream/90">Serving Ahmedabad Since 2010</span>
           </motion.div>
 
           {/* Heading */}
           <motion.h1
             variants={fadeUp}
             custom={1}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6 font-[family-name:var(--font-playfair)]"
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-4 sm:mb-6 font-[family-name:var(--font-playfair)]"
           >
             Find Your
             <span className="block text-gradient-gold">Dream Property</span>
-            <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light mt-2 text-cream/80">
+            <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light mt-1 sm:mt-2 text-cream/80">
               in Ahmedabad
             </span>
           </motion.h1>
@@ -426,17 +443,17 @@ function Hero() {
           <motion.p
             variants={fadeUp}
             custom={2}
-            className="text-lg md:text-xl text-cream/70 max-w-xl mb-10 leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-cream/70 max-w-xl mb-8 sm:mb-10 leading-relaxed"
           >
             From luxury apartments in Navrangpura to smart investments across Ahmedabad — 
             we turn your property dreams into addresses you can call home.
           </motion.p>
 
           {/* CTA Buttons */}
-          <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-4">
+          <motion.div variants={fadeUp} custom={3} className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-gold to-gold-dark text-charcoal rounded-full font-bold text-base hover:shadow-2xl hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-1"
+              className="group inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-gold to-gold-dark text-charcoal rounded-full font-bold text-sm sm:text-base hover:shadow-2xl hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-1"
             >
               Get Free Consultation
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -445,7 +462,7 @@ function Hero() {
               href={`https://wa.me/${COMPANY.whatsapp}?text=Hi, I'm interested in properties in Ahmedabad. Please share available options.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-base text-cream border-2 border-cream/20 hover:border-cream/50 hover:bg-cream/10 transition-all duration-300"
+              className="group inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-sm sm:text-base text-cream border-2 border-cream/20 hover:border-cream/50 hover:bg-cream/10 transition-all duration-300"
             >
               <MessageSquare className="w-4 h-4 text-green-400" />
               Chat on WhatsApp
@@ -456,28 +473,28 @@ function Hero() {
           <motion.div
             variants={fadeUp}
             custom={4}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-cream/10"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-12 sm:mt-16 pt-6 sm:pt-10 border-t border-cream/10"
           >
             {[
               { value: COMPANY.experience, label: 'Years Experience' },
               { value: COMPANY.clientsServed, label: 'Happy Clients' },
               { value: COMPANY.propertiesClosed, label: 'Properties Closed' },
-              { value: `${COMPANY.satisfactionRate}%`, label: 'Satisfaction Rate' },
+              { value: `${COMPANY.satisfactionRate}%`, label: 'Satisfaction' },
             ].map((stat, i) => (
               <div key={i}>
-                <div className="text-2xl md:text-3xl font-bold text-gold font-[family-name:var(--font-playfair)]">
+                <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gold font-[family-name:var(--font-playfair)]">
                   {stat.value}
                 </div>
-                <div className="text-sm text-cream/50 mt-1">{stat.label}</div>
+                <div className="text-xs sm:text-sm text-cream/50 mt-1">{stat.label}</div>
               </div>
             ))}
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator - hidden on small mobile */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        className="hidden sm:block absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
@@ -496,37 +513,36 @@ function Hero() {
 /* ───────────── ABOUT ───────────── */
 function About() {
   return (
-    <Section id="about" className="py-24 md:py-32 bg-background">
+    <Section id="about" className="py-16 sm:py-24 md:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left - Content */}
-          <div>
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-6">
+          <div className="order-2 lg:order-1">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-4 sm:mb-6">
               <div className="h-px w-8 bg-gold" />
-              <span className="text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Who We Are</span>
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Who We Are</span>
             </motion.div>
 
-            <motion.h2 variants={fadeUp} custom={1} className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight font-[family-name:var(--font-playfair)]">
+            <motion.h2 variants={fadeUp} custom={1} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 sm:mb-6 leading-tight font-[family-name:var(--font-playfair)]">
               Ahmedabad&apos;s Most Trusted
               <span className="text-gradient-gold"> Real Estate Partner</span>
             </motion.h2>
 
-            <motion.p variants={fadeUp} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-8">
+            <motion.p variants={fadeUp} custom={2} className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
               <strong className="text-foreground">AB Corporation</strong>, headquartered in the heart of 
               <strong className="text-foreground"> Navrangpura, Ahmedabad</strong>, has been a cornerstone 
               of the city&apos;s real estate landscape for over 15 years. We excel in addressing all aspects 
               of property consulting and real estate management.
             </motion.p>
 
-            <motion.p variants={fadeUp} custom={3} className="text-muted-foreground leading-relaxed mb-10">
+            <motion.p variants={fadeUp} custom={3} className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-8 sm:mb-10">
               Our deep understanding of Ahmedabad&apos;s dynamic property market — from established 
               neighborhoods like Navrangpura and Vastrapur to emerging corridors along SG Highway 
-              and Bopal — enables us to deliver exceptional value to every client, whether you&apos;re 
-              buying your first home, investing in commercial property, or seeking expert advisory.
+              and Bopal — enables us to deliver exceptional value to every client.
             </motion.p>
 
             {/* Key Points */}
-            <motion.div variants={fadeUp} custom={4} className="grid sm:grid-cols-2 gap-4 mb-10">
+            <motion.div variants={fadeUp} custom={4} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8 sm:mb-10">
               {[
                 'RERA Registered & Compliant',
                 '150+ Active Property Listings',
@@ -543,10 +559,10 @@ function About() {
             </motion.div>
 
             {/* CTA */}
-            <motion.div variants={fadeUp} custom={5} className="flex flex-wrap gap-4">
+            <motion.div variants={fadeUp} custom={5} className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-charcoal to-charcoal-light text-cream rounded-full font-semibold hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 bg-gradient-to-r from-charcoal to-charcoal-light text-cream rounded-full font-semibold hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
               >
                 Schedule a Visit
                 <CalendarDays className="w-4 h-4" />
@@ -555,7 +571,7 @@ function About() {
                 href={`https://wa.me/${COMPANY.whatsapp}?text=Hi, I'd like to know more about AB Corporation's services.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 border-2 border-border rounded-full font-semibold hover:border-gold hover:text-gold-dark transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 border-2 border-border rounded-full font-semibold hover:border-gold hover:text-gold-dark transition-all duration-300"
               >
                 <MessageSquare className="w-4 h-4" />
                 Talk to Us
@@ -564,45 +580,45 @@ function About() {
           </div>
 
           {/* Right - Image + Card */}
-          <motion.div variants={fadeUp} custom={2} className="relative">
+          <motion.div variants={fadeUp} custom={2} className="relative order-1 lg:order-2">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/10">
               <img
                 src="/images/property-1.png"
                 alt="Luxury property in Ahmedabad"
-                className="w-full aspect-[4/5] object-cover"
+                className="w-full aspect-[16/10] sm:aspect-[4/5] lg:aspect-[4/5] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="glass rounded-xl p-5">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
-                      <Award className="w-6 h-6 text-white" />
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                <div className="glass rounded-xl p-3 sm:p-5">
+                  <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center flex-shrink-0">
+                      <Award className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <div className="text-white font-bold">Justdial Verified</div>
-                      <div className="text-cream/70 text-sm">Premium Real Estate Agent</div>
+                      <div className="text-white font-bold text-sm sm:text-base">Justdial Verified</div>
+                      <div className="text-cream/70 text-xs sm:text-sm">Premium Real Estate Agent</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 flex-wrap">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                      <Star key={i} className="w-3 h-3 sm:w-4 sm:h-4 fill-gold text-gold" />
                     ))}
-                    <span className="text-cream/80 text-sm ml-2">Rated 4.8/5 by 250+ clients</span>
+                    <span className="text-cream/80 text-xs sm:text-sm ml-1">Rated 4.8/5 by 250+ clients</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Floating badge */}
+            {/* Floating badge - repositioned for mobile */}
             <motion.div
-              className="absolute -top-4 -right-4 md:-right-8 bg-gradient-to-br from-gold to-gold-dark text-white rounded-2xl p-4 shadow-xl animate-float"
+              className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 md:-right-8 bg-gradient-to-br from-gold to-gold-dark text-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-xl animate-float"
               initial={{ scale: 0, rotate: -10 }}
               whileInView={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', delay: 0.5 }}
               viewport={{ once: true }}
             >
-              <div className="text-3xl font-bold font-[family-name:var(--font-playfair)]">15+</div>
-              <div className="text-xs font-medium opacity-90">Years of Trust</div>
+              <div className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-playfair)]">15+</div>
+              <div className="text-[10px] sm:text-xs font-medium opacity-90">Years of Trust</div>
             </motion.div>
           </motion.div>
         </div>
@@ -614,38 +630,38 @@ function About() {
 /* ───────────── SERVICES ───────────── */
 function Services() {
   return (
-    <Section id="services" className="py-24 md:py-32 bg-cream/50">
+    <Section id="services" className="py-16 sm:py-24 md:py-32 bg-cream/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-6">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+          <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-4 sm:mb-6">
             <div className="h-px w-8 bg-gold" />
-            <span className="text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Our Expertise</span>
+            <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Our Expertise</span>
             <div className="h-px w-8 bg-gold" />
           </motion.div>
-          <motion.h2 variants={fadeUp} custom={1} className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 font-[family-name:var(--font-playfair)]">
+          <motion.h2 variants={fadeUp} custom={1} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 sm:mb-4 font-[family-name:var(--font-playfair)]">
             Complete Real Estate <span className="text-gradient-gold">Solutions</span>
           </motion.h2>
-          <motion.p variants={fadeUp} custom={2} className="text-muted-foreground text-lg">
+          <motion.p variants={fadeUp} custom={2} className="text-muted-foreground text-base sm:text-lg">
             From property search to possession — we handle every step of your real estate journey with expertise and care.
           </motion.p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {SERVICES.map((service, i) => (
             <motion.div
               key={i}
               variants={fadeUp}
               custom={i}
-              className="group relative bg-background rounded-2xl p-6 md:p-8 border border-border/50 hover:border-gold/30 transition-all duration-500 hover:shadow-xl hover:shadow-gold/5 hover:-translate-y-1"
+              className="group relative bg-background rounded-2xl p-5 sm:p-6 md:p-8 border border-border/50 hover:border-gold/30 transition-all duration-500 hover:shadow-xl hover:shadow-gold/5 hover:-translate-y-1"
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/10 to-gold/5 flex items-center justify-center mb-5 group-hover:from-gold/20 group-hover:to-gold/10 transition-colors duration-300">
-                <service.icon className="w-6 h-6 text-gold-dark" />
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-gold/10 to-gold/5 flex items-center justify-center mb-4 sm:mb-5 group-hover:from-gold/20 group-hover:to-gold/10 transition-colors duration-300">
+                <service.icon className="w-5 h-5 sm:w-6 sm:h-6 text-gold-dark" />
               </div>
-              <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2 sm:mb-3">{service.title}</h3>
               <p className="text-muted-foreground leading-relaxed text-sm">{service.desc}</p>
-              <div className="mt-5 flex items-center gap-2 text-gold-dark text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="mt-4 sm:mt-5 flex items-center gap-2 text-gold-dark text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 Learn more <ArrowRight className="w-3 h-3" />
               </div>
             </motion.div>
@@ -666,25 +682,25 @@ function Properties() {
     : PROPERTIES.filter(p => p.type.includes(activeFilter));
 
   return (
-    <Section id="properties" className="py-24 md:py-32 bg-background">
+    <Section id="properties" className="py-16 sm:py-24 md:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-6">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-4 sm:mb-6">
               <div className="h-px w-8 bg-gold" />
-              <span className="text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Featured Listings</span>
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Featured Listings</span>
             </motion.div>
-            <motion.h2 variants={fadeUp} custom={1} className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground font-[family-name:var(--font-playfair)]">
+            <motion.h2 variants={fadeUp} custom={1} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground font-[family-name:var(--font-playfair)]">
               Handpicked <span className="text-gradient-gold">Properties</span>
             </motion.h2>
           </div>
-          <motion.div variants={fadeUp} custom={2} className="flex gap-2">
+          <motion.div variants={fadeUp} custom={2} className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 sm:overflow-visible">
             {filters.map(f => (
               <button
                 key={f}
                 onClick={() => setActiveFilter(f)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 capitalize ${
+                className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 capitalize whitespace-nowrap flex-shrink-0 ${
                   activeFilter === f
                     ? 'bg-gradient-to-r from-charcoal to-charcoal-light text-cream shadow-lg'
                     : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80'
@@ -697,7 +713,7 @@ function Properties() {
         </div>
 
         {/* Property Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((property, i) => (
               <motion.div
@@ -710,7 +726,7 @@ function Properties() {
                 className="group relative bg-background rounded-2xl overflow-hidden border border-border/50 hover:border-gold/30 transition-all duration-500 hover:shadow-xl hover:shadow-gold/5"
               >
                 {/* Image */}
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/10] sm:aspect-[16/10] overflow-hidden">
                   <img
                     src={property.image}
                     alt={property.title}
@@ -718,13 +734,13 @@ function Properties() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent" />
                   {property.featured && (
-                    <Badge className="absolute top-4 left-4 bg-gold text-charcoal font-bold text-xs">
-                      <Sparkles className="w-3 h-3 mr-1" /> Featured
+                    <Badge className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-gold text-charcoal font-bold text-[10px] sm:text-xs">
+                      <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 mr-1" /> Featured
                     </Badge>
                   )}
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="text-2xl font-bold text-white font-[family-name:var(--font-playfair)]">{property.price}</div>
-                    <div className="flex items-center gap-1 text-cream/80 text-sm">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
+                    <div className="text-xl sm:text-2xl font-bold text-white font-[family-name:var(--font-playfair)]">{property.price}</div>
+                    <div className="flex items-center gap-1 text-cream/80 text-xs sm:text-sm">
                       <MapPin className="w-3 h-3" />
                       {property.location}
                     </div>
@@ -732,22 +748,23 @@ function Properties() {
                 </div>
 
                 {/* Details */}
-                <div className="p-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-bold text-foreground">{property.title}</h3>
-                    <span className="text-xs font-medium text-muted-foreground bg-secondary px-3 py-1 rounded-full">
+                <div className="p-4 sm:p-5">
+                  {/* Title and type - stacked on mobile, inline on desktop */}
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 mb-3">
+                    <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug">{property.title}</h3>
+                    <span className="text-[10px] sm:text-xs font-medium text-muted-foreground bg-secondary px-2.5 py-1 rounded-full self-start sm:ml-3">
                       {property.type}
                     </span>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+                  <div className="flex items-center gap-4 text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
                     <div className="flex items-center gap-1">
-                      <Eye className="w-4 h-4" />
+                      <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       {property.area}
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
                     {property.tags.map(tag => (
-                      <span key={tag} className="text-xs font-medium text-foreground bg-secondary/80 px-2.5 py-1 rounded-md">
+                      <span key={tag} className="text-[10px] sm:text-xs font-medium text-foreground bg-secondary/80 px-2 sm:px-2.5 py-1 rounded-md">
                         {tag}
                       </span>
                     ))}
@@ -756,7 +773,7 @@ function Properties() {
                     href={`https://wa.me/${COMPANY.whatsapp}?text=Hi, I'm interested in: ${property.title} (${property.price}) at ${property.location}. Please share more details.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-charcoal to-charcoal-light text-cream rounded-xl font-semibold text-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                    className="flex items-center justify-center gap-2 w-full py-2.5 sm:py-3 bg-gradient-to-r from-charcoal to-charcoal-light text-cream rounded-xl font-semibold text-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
                   >
                     <MessageSquare className="w-4 h-4" />
                     Enquire Now
@@ -768,11 +785,11 @@ function Properties() {
         </div>
 
         {/* Areas Served */}
-        <motion.div variants={fadeUp} custom={5} className="mt-16 text-center">
-          <p className="text-sm text-muted-foreground mb-4">We serve properties across all major areas of Ahmedabad</p>
-          <div className="flex flex-wrap justify-center gap-2">
+        <motion.div variants={fadeUp} custom={5} className="mt-10 sm:mt-16 text-center">
+          <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">We serve properties across all major areas of Ahmedabad</p>
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
             {AREAS.map(area => (
-              <span key={area} className="px-3 py-1.5 text-xs font-medium text-muted-foreground bg-secondary rounded-full hover:bg-gold/10 hover:text-gold-dark transition-colors cursor-default">
+              <span key={area} className="px-2.5 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-medium text-muted-foreground bg-secondary rounded-full hover:bg-gold/10 hover:text-gold-dark transition-colors cursor-default">
                 {area}
               </span>
             ))}
@@ -793,22 +810,22 @@ function Testimonials() {
   }, []);
 
   return (
-    <Section id="testimonials" className="py-24 md:py-32 bg-charcoal text-white overflow-hidden">
+    <Section id="testimonials" className="py-16 sm:py-24 md:py-32 bg-charcoal text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-6">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+          <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-4 sm:mb-6">
             <div className="h-px w-8 bg-gold" />
-            <span className="text-sm font-semibold uppercase tracking-[0.15em] text-gold">Client Stories</span>
+            <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-gold">Client Stories</span>
             <div className="h-px w-8 bg-gold" />
           </motion.div>
-          <motion.h2 variants={fadeUp} custom={1} className="text-3xl sm:text-4xl md:text-5xl font-bold text-white font-[family-name:var(--font-playfair)]">
+          <motion.h2 variants={fadeUp} custom={1} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white font-[family-name:var(--font-playfair)]">
             Trusted by <span className="text-gradient-gold">2500+ Families</span>
           </motion.h2>
         </div>
 
         {/* Testimonial Slider */}
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-4xl mx-auto px-2 sm:px-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
@@ -816,23 +833,26 @@ function Testimonials() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.5 }}
-              className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-white/10"
+              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 sm:p-8 md:p-12 border border-white/10"
             >
-              <Quote className="w-10 h-10 text-gold/40 mb-6" />
-              <p className="text-lg md:text-xl text-cream/90 leading-relaxed mb-8">
+              <Quote className="w-8 h-8 sm:w-10 sm:h-10 text-gold/40 mb-4 sm:mb-6" />
+              <p className="text-base sm:text-lg md:text-xl text-cream/90 leading-relaxed mb-6 sm:mb-8">
                 &ldquo;{TESTIMONIALS[active].text}&rdquo;
               </p>
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-charcoal font-bold text-lg">
-                  {TESTIMONIALS[active].initials}
+              {/* Author info - stacked on mobile, row on desktop */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-charcoal font-bold text-base sm:text-lg flex-shrink-0">
+                    {TESTIMONIALS[active].initials}
+                  </div>
+                  <div>
+                    <div className="font-bold text-white text-base sm:text-lg">{TESTIMONIALS[active].name}</div>
+                    <div className="text-cream/60 text-xs sm:text-sm">{TESTIMONIALS[active].role}</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="font-bold text-white text-lg">{TESTIMONIALS[active].name}</div>
-                  <div className="text-cream/60 text-sm">{TESTIMONIALS[active].role}</div>
-                </div>
-                <div className="ml-auto flex gap-1">
+                <div className="flex gap-0.5 sm:ml-auto">
                   {[...Array(TESTIMONIALS[active].rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                    <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-gold text-gold" />
                   ))}
                 </div>
               </div>
@@ -840,13 +860,13 @@ function Testimonials() {
           </AnimatePresence>
 
           {/* Dots */}
-          <div className="flex justify-center gap-3 mt-8">
+          <div className="flex justify-center gap-2 sm:gap-3 mt-6 sm:mt-8">
             {TESTIMONIALS.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  i === active ? 'w-8 bg-gold' : 'w-2 bg-white/20 hover:bg-white/40'
+                  i === active ? 'w-6 sm:w-8 bg-gold' : 'w-2 bg-white/20 hover:bg-white/40'
                 }`}
                 aria-label={`Testimonial ${i + 1}`}
               />
@@ -855,18 +875,18 @@ function Testimonials() {
         </div>
 
         {/* Trust Badges */}
-        <motion.div variants={fadeUp} custom={3} className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-16 border-t border-white/10">
+        <motion.div variants={fadeUp} custom={3} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-12 sm:mt-20 pt-10 sm:pt-16 border-t border-white/10">
           {[
             { icon: Shield, label: 'RERA Certified' },
             { icon: Award, label: 'Justdial Verified' },
             { icon: Users, label: '2500+ Clients' },
             { icon: TrendingUp, label: '15+ Years' },
           ].map((badge, i) => (
-            <div key={i} className="flex flex-col items-center gap-3 text-center">
-              <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
-                <badge.icon className="w-6 h-6 text-gold" />
+            <div key={i} className="flex flex-col items-center gap-2 sm:gap-3 text-center">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/5 flex items-center justify-center">
+                <badge.icon className="w-5 h-5 sm:w-6 sm:h-6 text-gold" />
               </div>
-              <span className="text-sm font-medium text-cream/70">{badge.label}</span>
+              <span className="text-xs sm:text-sm font-medium text-cream/70">{badge.label}</span>
             </div>
           ))}
         </motion.div>
@@ -929,34 +949,34 @@ function LeadForm() {
   };
 
   return (
-    <Section id="contact" className="py-24 md:py-32 bg-cream/50">
+    <Section id="contact" className="py-16 sm:py-24 md:py-32 bg-cream/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
           {/* Left - Info */}
           <div>
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-6">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 mb-4 sm:mb-6">
               <div className="h-px w-8 bg-gold" />
-              <span className="text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Get Started</span>
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-gold-dark">Get Started</span>
             </motion.div>
 
-            <motion.h2 variants={fadeUp} custom={1} className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6 font-[family-name:var(--font-playfair)]">
+            <motion.h2 variants={fadeUp} custom={1} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 sm:mb-6 font-[family-name:var(--font-playfair)]">
               Book Your <span className="text-gradient-gold">Free Consultation</span>
             </motion.h2>
 
-            <motion.p variants={fadeUp} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-10">
+            <motion.p variants={fadeUp} custom={2} className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8 sm:mb-10">
               Whether you&apos;re buying, selling, or investing — our property experts in Navrangpura 
               are ready to help. Share your requirements and we&apos;ll get back to you within 30 minutes.
             </motion.p>
 
             {/* Contact Info Cards */}
-            <motion.div variants={fadeUp} custom={3} className="space-y-4 mb-10">
-              <a href="tel:+919426016334" className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border/50 hover:border-gold/30 transition-colors group">
-                <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center group-hover:bg-green-100 transition-colors">
-                  <Phone className="w-5 h-5 text-green-600" />
+            <motion.div variants={fadeUp} custom={3} className="space-y-3 sm:space-y-4 mb-8 sm:mb-10">
+              <a href="tel:+919426016334" className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-background border border-border/50 hover:border-gold/30 transition-colors group">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-green-50 flex items-center justify-center group-hover:bg-green-100 transition-colors flex-shrink-0">
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
                 </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Call Us</div>
-                  <div className="font-semibold text-foreground">{COMPANY.phone}</div>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm text-muted-foreground">Call Us</div>
+                  <div className="font-semibold text-foreground text-sm sm:text-base">{COMPANY.phone}</div>
                 </div>
               </a>
 
@@ -964,34 +984,34 @@ function LeadForm() {
                 href={`https://wa.me/${COMPANY.whatsapp}?text=Hi, I'm interested in properties in Ahmedabad.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border/50 hover:border-green-200 transition-colors group"
+                className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-background border border-border/50 hover:border-green-200 transition-colors group"
               >
-                <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center group-hover:bg-green-100 transition-colors">
-                  <MessageSquare className="w-5 h-5 text-green-600" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-green-50 flex items-center justify-center group-hover:bg-green-100 transition-colors flex-shrink-0">
+                  <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
                 </div>
                 <div>
-                  <div className="text-sm text-muted-foreground">WhatsApp</div>
-                  <div className="font-semibold text-foreground">Chat Instantly</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">WhatsApp</div>
+                  <div className="font-semibold text-foreground text-sm sm:text-base">Chat Instantly</div>
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border/50">
-                <div className="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-amber-600" />
+              <div className="flex items-start sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-background border border-border/50">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
                 </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Visit Our Office</div>
-                  <div className="font-semibold text-foreground text-sm">{COMPANY.address}</div>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm text-muted-foreground">Visit Our Office</div>
+                  <div className="font-semibold text-foreground text-xs sm:text-sm leading-snug">{COMPANY.address}</div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border/50">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-blue-600" />
+              <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-background border border-border/50">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
                 </div>
                 <div>
-                  <div className="text-sm text-muted-foreground">Working Hours</div>
-                  <div className="font-semibold text-foreground">Mon–Sat: 9:00 AM – 8:00 PM</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">Working Hours</div>
+                  <div className="font-semibold text-foreground text-sm sm:text-base">Mon–Sat: 9:00 AM – 8:00 PM</div>
                 </div>
               </div>
             </motion.div>
@@ -999,7 +1019,7 @@ function LeadForm() {
 
           {/* Right - Form */}
           <motion.div variants={fadeUp} custom={2}>
-            <div className="bg-background rounded-2xl p-6 md:p-8 border border-border/50 shadow-xl shadow-black/5">
+            <div className="bg-background rounded-2xl p-4 sm:p-6 md:p-8 border border-border/50 shadow-xl shadow-black/5">
               <AnimatePresence mode="wait">
                 {!submitted ? (
                   <motion.form
@@ -1007,26 +1027,26 @@ function LeadForm() {
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     onSubmit={handleSubmit}
-                    className="space-y-5"
+                    className="space-y-4 sm:space-y-5"
                   >
-                    <div className="text-center mb-6">
-                      <h3 className="text-xl font-bold text-foreground">Share Your Requirements</h3>
-                      <p className="text-sm text-muted-foreground mt-1">We&apos;ll call you back within 30 minutes</p>
+                    <div className="text-center mb-4 sm:mb-6">
+                      <h3 className="text-lg sm:text-xl font-bold text-foreground">Share Your Requirements</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground mt-1">We&apos;ll call you back within 30 minutes</p>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Full Name *</Label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                      <div className="space-y-1.5 sm:space-y-2">
+                        <Label htmlFor="name" className="text-sm">Full Name *</Label>
                         <Input
                           id="name"
                           name="name"
                           placeholder="Your name"
                           required
-                          className="h-11 rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50"
+                          className="h-11 rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50 text-sm"
                         />
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">Phone Number *</Label>
+                      <div className="space-y-1.5 sm:space-y-2">
+                        <Label htmlFor="phone" className="text-sm">Phone Number *</Label>
                         <Input
                           id="phone"
                           name="phone"
@@ -1035,25 +1055,25 @@ function LeadForm() {
                           required
                           pattern="[6-9][0-9]{9}"
                           maxLength={10}
-                          className="h-11 rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50"
+                          className="h-11 rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50 text-sm"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email (Optional)</Label>
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <Label htmlFor="email" className="text-sm">Email (Optional)</Label>
                       <Input
                         id="email"
                         name="email"
                         type="email"
                         placeholder="your@email.com"
-                        className="h-11 rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50"
+                        className="h-11 rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50 text-sm"
                       />
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="propertyType">Property Type</Label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                      <div className="space-y-1.5 sm:space-y-2">
+                        <Label htmlFor="propertyType" className="text-sm">Property Type</Label>
                         <select
                           id="propertyType"
                           name="propertyType"
@@ -1069,8 +1089,8 @@ function LeadForm() {
                           <option value="Plot/Land">Plot / Land</option>
                         </select>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="budget">Budget Range</Label>
+                      <div className="space-y-1.5 sm:space-y-2">
+                        <Label htmlFor="budget" className="text-sm">Budget Range</Label>
                         <select
                           id="budget"
                           name="budget"
@@ -1086,14 +1106,14 @@ function LeadForm() {
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Your Message (Optional)</Label>
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <Label htmlFor="message" className="text-sm">Your Message (Optional)</Label>
                       <Textarea
                         id="message"
                         name="message"
                         placeholder="Tell us about your requirements, preferred area, timeline, etc."
                         rows={3}
-                        className="rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50 resize-none"
+                        className="rounded-xl bg-secondary/50 border-border/50 focus:border-gold/50 resize-none text-sm"
                       />
                     </div>
 
@@ -1115,7 +1135,7 @@ function LeadForm() {
                       )}
                     </Button>
 
-                    <p className="text-xs text-muted-foreground text-center">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground text-center">
                       By submitting, you agree to be contacted by AB Corporation. 
                       Your data is safe with us.
                     </p>
@@ -1125,33 +1145,33 @@ function LeadForm() {
                     key="success"
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12"
+                    className="text-center py-8 sm:py-12"
                   >
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: 'spring', delay: 0.2 }}
-                      className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6"
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4 sm:mb-6"
                     >
-                      <CheckCircle2 className="w-10 h-10 text-green-600" />
+                      <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-green-600" />
                     </motion.div>
-                    <h3 className="text-2xl font-bold text-foreground mb-3">Thank You!</h3>
-                    <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
+                    <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2 sm:mb-3">Thank You!</h3>
+                    <p className="text-muted-foreground text-sm sm:text-base mb-4 sm:mb-6 max-w-sm mx-auto">
                       Your consultation request has been received. Our property expert will call you within <strong>30 minutes</strong>.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center">
                       <a
                         href={`https://wa.me/${COMPANY.whatsapp}?text=Hi, I just submitted a consultation request on your website.`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-colors text-sm"
                       >
                         <MessageSquare className="w-4 h-4" />
                         Chat on WhatsApp Now
                       </a>
                       <button
                         onClick={() => setSubmitted(false)}
-                        className="px-6 py-3 border border-border rounded-xl font-semibold hover:bg-secondary transition-colors"
+                        className="px-5 sm:px-6 py-3 border border-border rounded-xl font-semibold hover:bg-secondary transition-colors text-sm"
                       >
                         Submit Another
                       </button>
@@ -1170,44 +1190,44 @@ function LeadForm() {
 /* ───────────── FOOTER ───────────── */
 function Footer() {
   return (
-    <footer className="bg-charcoal text-cream pt-16 pb-8">
+    <footer className="bg-charcoal text-cream pt-12 sm:pt-16 pb-6 sm:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-white/10">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-white" />
+          <div className="col-span-2 sm:col-span-1">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
+                <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <div>
-                <div className="text-lg font-bold text-white font-[family-name:var(--font-playfair)]">{COMPANY.name}</div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-cream/50">Real Estate</div>
+                <div className="text-base sm:text-lg font-bold text-white font-[family-name:var(--font-playfair)]">{COMPANY.name}</div>
+                <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-cream/50">Real Estate</div>
               </div>
             </div>
-            <p className="text-cream/60 text-sm leading-relaxed mb-4">
+            <p className="text-cream/60 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
               Ahmedabad&apos;s most trusted real estate consultancy since 2010. 
-              Expert property consulting for residential & commercial properties across all major areas.
+              Expert property consulting for residential & commercial properties.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-2 sm:gap-3">
               <a
                 href={`https://wa.me/${COMPANY.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-green-600 transition-colors"
+                className="w-9 h-9 sm:w-9 sm:h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-green-600 transition-colors"
                 aria-label="WhatsApp"
               >
                 <MessageSquare className="w-4 h-4" />
               </a>
               <a
                 href="tel:+919426016334"
-                className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-colors"
+                className="w-9 h-9 sm:w-9 sm:h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-colors"
                 aria-label="Phone"
               >
                 <Phone className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-red-600 transition-colors"
+                className="w-9 h-9 sm:w-9 sm:h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-red-600 transition-colors"
                 aria-label="Email"
               >
                 <Mail className="w-4 h-4" />
@@ -1217,11 +1237,11 @@ function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <h4 className="font-bold text-white text-sm sm:text-base mb-3 sm:mb-4">Quick Links</h4>
+            <ul className="space-y-1.5 sm:space-y-2">
               {NAV_LINKS.map(link => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-cream/60 hover:text-gold text-sm transition-colors flex items-center gap-1">
+                  <a href={link.href} className="text-cream/60 hover:text-gold text-xs sm:text-sm transition-colors flex items-center gap-1">
                     <ChevronRight className="w-3 h-3" />
                     {link.label}
                   </a>
@@ -1232,11 +1252,11 @@ function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-bold text-white mb-4">Our Services</h4>
-            <ul className="space-y-2">
+            <h4 className="font-bold text-white text-sm sm:text-base mb-3 sm:mb-4">Our Services</h4>
+            <ul className="space-y-1.5 sm:space-y-2">
               {SERVICES.slice(0, 5).map((s, i) => (
                 <li key={i}>
-                  <a href="#services" className="text-cream/60 hover:text-gold text-sm transition-colors flex items-center gap-1">
+                  <a href="#services" className="text-cream/60 hover:text-gold text-xs sm:text-sm transition-colors flex items-center gap-1">
                     <ChevronRight className="w-3 h-3" />
                     {s.title}
                   </a>
@@ -1246,33 +1266,33 @@ function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="font-bold text-white mb-4">Contact Us</h4>
-            <div className="space-y-3">
+          <div className="col-span-2 sm:col-span-1">
+            <h4 className="font-bold text-white text-sm sm:text-base mb-3 sm:mb-4">Contact Us</h4>
+            <div className="space-y-2 sm:space-y-3">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
-                <span className="text-cream/60 text-sm">{COMPANY.address}</span>
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold mt-0.5 flex-shrink-0" />
+                <span className="text-cream/60 text-xs sm:text-sm leading-relaxed">{COMPANY.address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                <a href="tel:+919426016334" className="text-cream/60 hover:text-gold text-sm transition-colors">
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0" />
+                <a href="tel:+919426016334" className="text-cream/60 hover:text-gold text-xs sm:text-sm transition-colors">
                   {COMPANY.phone}
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-gold flex-shrink-0" />
-                <span className="text-cream/60 text-sm">Mon–Sat: 9AM–8PM</span>
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold flex-shrink-0" />
+                <span className="text-cream/60 text-xs sm:text-sm">Mon–Sat: 9AM–8PM</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-cream/40 text-sm">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4">
+          <p className="text-cream/40 text-xs sm:text-sm">
             © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
           </p>
-          <p className="text-cream/30 text-xs">
+          <p className="text-cream/30 text-[10px] sm:text-xs text-center sm:text-right">
             RERA Registered | Justdial Verified | Gujarat Real Estate Regulatory Authority
           </p>
         </div>
@@ -1300,11 +1320,14 @@ function WhatsAppButton() {
           href={`https://wa.me/${COMPANY.whatsapp}?text=Hi, I'm interested in properties in Ahmedabad. Please share available options.`}
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:bg-green-600 hover:scale-110 transition-all duration-300 animate-pulse-glow"
-          style={{ '--tw-shadow-color': 'oklch(0.52 0.18 145 / 30%)' } as React.CSSProperties}
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-13 h-13 sm:w-14 sm:h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:bg-green-600 hover:scale-110 transition-all duration-300 animate-pulse-glow"
+          style={{
+            '--tw-shadow-color': 'oklch(0.52 0.18 145 / 30%)',
+            paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+          } as React.CSSProperties}
           aria-label="Chat on WhatsApp"
         >
-          <MessageSquare className="w-6 h-6 text-white" />
+          <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
         </motion.a>
       )}
     </AnimatePresence>
@@ -1329,10 +1352,11 @@ function ScrollToTop() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 left-6 z-50 w-12 h-12 bg-gradient-to-br from-charcoal to-charcoal-light text-cream rounded-full flex items-center justify-center shadow-lg hover:-translate-y-1 transition-transform"
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 w-11 h-11 sm:w-12 sm:h-12 bg-gradient-to-br from-charcoal to-charcoal-light text-cream rounded-full flex items-center justify-center shadow-lg hover:-translate-y-1 transition-transform"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' } as React.CSSProperties}
           aria-label="Scroll to top"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
         </motion.button>
       )}
     </AnimatePresence>

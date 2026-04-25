@@ -208,3 +208,32 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Mobile-specific improvements */
+@layer base {
+  /* Prevent text size adjustments on orientation change */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Better touch behavior */
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe area support for iOS */
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Mobile-only: reduce particle animations to save battery */
+@media (max-width: 639px) {
+  .animate-float {
+    animation-duration: 8s;
+  }
+  .animate-pulse-glow {
+    animation: none;
+  }
+}
